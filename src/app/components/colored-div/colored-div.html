@@ -1,0 +1,8 @@
+<div [style.backgroundColor]="currentColor">colored-div works!</div>
+<input
+  type="text"
+  #colorInput
+  placeholder="tapez une couleur ex : red , green ... etc"
+  (input)="changeColor(colorInput.value)"
+/>
+<button (click)="resetColor()" [style.backgroundColor]="initialColor">Reset</button>
