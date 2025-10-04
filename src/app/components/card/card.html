@@ -34,28 +34,30 @@
         <div class="card">
           <div class="front">
             <div class="cover">
-              <img [src]="imageUrl" alt="image" />
+              <img [src]="imageUrl()" alt="image" />
             </div>
             <div class="user">
-              <img class="img-circle profile-pic" [src]="imageUrl" alt="image" />
+              <img class="img-circle profile-pic" [src]="imageUrl()" alt="image" />
             </div>
             <div class="content">
               <div class="main">
-                <h3 class="name">{{ firstName }} {{ lastName }}</h3>
-                <p class="profession">{{ job }}</p>
-                <p class="text-center">{{ bio || 'Write your bio above' }}</p>
+                <h3 class="name">{{ firstName() }} {{ lastName() }}</h3>
+                <p class="profession">{{ job() }}</p>
+                <p class="text-center">{{ bio() || 'Write your bio above' }}</p>
               </div>
             </div>
           </div>
 
           <div class="back">
             <div class="header">
-              <h5 class="motto">"{{ bio || 'To be or not to be, this is my awesome motto!' }}"</h5>
+              <h5 class="motto">
+                "{{ bio() || 'To be or not to be, this is my awesome motto!' }}"
+              </h5>
             </div>
             <div class="content">
               <div class="main">
                 <h4 class="text-center">Job Description</h4>
-                <p class="text-center">{{ job || 'Your job description' }}</p>
+                <p class="text-center">{{ job() || 'Your job description' }}</p>
               </div>
             </div>
           </div>

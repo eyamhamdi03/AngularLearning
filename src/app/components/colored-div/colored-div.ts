@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, WritableSignal, signal } from '@angular/core';
 
 @Component({
   selector: 'app-colored-div',
@@ -7,12 +7,12 @@ import { Component } from '@angular/core';
   styleUrl: './colored-div.css',
 })
 export class ColoredDiv {
-  initialColor: string = 'red';
-  currentColor: string = this.initialColor;
+  initialColor: WritableSignal<string> = signal('red');
+  currentColor: WritableSignal<string> = signal(this.initialColor());
   changeColor(newColor: string) {
-    this.currentColor = newColor;
+    this.currentColor.set(newColor);
   }
   resetColor() {
-    this.currentColor = this.initialColor;
+    this.currentColor = signal(this.initialColor());
   }
 }

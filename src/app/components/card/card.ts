@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal, WritableSignal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -8,10 +8,9 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './card.css',
 })
 export class Card {
-  firstName: string = 'Eya';
-  lastName: string = 'Mhamdi';
-  job: string = 'Developer';
-  bio: string =
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
-  imageUrl: string = 'assets/images/profile.png';
+  firstName: WritableSignal<string> = signal('Eya');
+  lastName: WritableSignal<string> = signal('Mhamdi');
+  job: WritableSignal<string> = signal('Web Developer');
+  bio: WritableSignal<string> = signal('Passionate about crafting elegant web solutions.');
+  imageUrl: WritableSignal<string> = signal('assets/images/profile.png');
 }
