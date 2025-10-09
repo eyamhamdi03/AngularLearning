@@ -1,0 +1,5 @@
+<div class="mb-3">
+  <label for="numberInput" class="form-label">Entrez un nombre :</label>
+  <input id="numberInput" type="number" class="form-control" [(ngModel)]="numberPere" />
+  <app-is-even [numberFils]="numberPere()"></app-is-even>
+</div>
