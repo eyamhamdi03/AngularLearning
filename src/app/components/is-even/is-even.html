@@ -1,0 +1,13 @@
+<div class="mb-3">
+  <label for="numberInput" class="form-label">Entrez un nombre :</label>
+  <input
+    id="numberInput"
+    type="number"
+    class="form-control"
+    placeholder="Ex: 12"
+    [(ngModel)]="number"
+  />
+  <div class="mt-2">
+    <span class="fw-bold"> {{ number() }} est {{ isEven() ? 'Pair' : 'Impair' }} </span>
+  </div>
+</div>
