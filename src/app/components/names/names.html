@@ -1,0 +1,14 @@
+<h3>Liste des noms :</h3>
+<ul class="list-group">
+  <ng-container>
+    @for (name of noms ; track $index ) {
+    <li>
+      {{ name }} @if (name.length > 10) {
+      <div>⭐</div>
+      }
+    </li>
+    } @empty {
+    <li class="list-group-item list-group-item-danger">La liste ne nous est pas encore parvenue</li>
+    }
+  </ng-container>
+</ul>
