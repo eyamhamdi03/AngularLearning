@@ -1,7 +1,6 @@
 import { Component, signal, WritableSignal } from '@angular/core';
-import { FONTS } from '../components.config';
+import { FONTS } from '../../app-constants';
 import { FormsModule } from '@angular/forms';
-import { sign } from 'crypto';
 
 @Component({
   selector: 'app-mini-word',

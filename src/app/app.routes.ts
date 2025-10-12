@@ -5,6 +5,8 @@ import { Pere } from './communication/pere/pere';
 import { Home } from './components/home/home';
 import { Cv } from './components/cvs/cv/cv';
 import { MiniWord } from './components/mini-word/mini-word';
+import { ColoredDiv } from './components/colored-div/colored-div';
+import { ArcEnCiel } from './components/arc-en-ciel/arc-en-ciel';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -13,4 +15,6 @@ export const routes: Routes = [
   { path: 'card', component: Card },
   { path: 'ttc', component: TTC },
   { path: 'pere', component: Pere },
+  { path: 'color', component: ColoredDiv },
+  { path: 'arc', component: ArcEnCiel },
 ];
