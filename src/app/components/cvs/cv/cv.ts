@@ -29,5 +29,14 @@ export class Cv {
       cin: '111111111',
       job: 'teacher',
     },
+    {
+      id: 3,
+      name: 'Doe',
+      firstname: 'John',
+      age: 25,
+      path: '',
+      cin: '111111111',
+      job: 'teacher',
+    },
   ];
 }

@@ -1,7 +1,7 @@
 <div (click)="selectCv()">
   <img
     class="rounded-circle"
-    [src]="imagePath + cv().path"
+    [src]="cv().path | defaultImage"
     [style.width]="'50px'"
     [style.height]="'50px'"
     alt="{{ cv().name }}"

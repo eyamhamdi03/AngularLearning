@@ -11,3 +11,4 @@ export const COLORS = [
   'black',
   'white',
 ];
+export const DEFAULT_IMAGE = 'profile.png';

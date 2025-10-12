@@ -2,10 +2,10 @@
   <div class="card">
     <div class="front">
       <div class="cover">
-        <img [src]="imagePath + cv().path" alt="image" />
+        <img [src]="cv().path | defaultImage" alt="image" />
       </div>
       <div class="user">
-        <img class="img-circle profile-pic" [src]="imagePath + cv().path" alt="image" />
+        <img class="img-circle profile-pic" [src]="cv().path | defaultImage" alt="image" />
       </div>
       <div class="content">
         <div class="main">

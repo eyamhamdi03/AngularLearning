@@ -1,5 +1,5 @@
 import { Directive, HostBinding, HostListener, Input, signal, WritableSignal } from '@angular/core';
-import { COLORS } from '../app-constants';
+import { COLORS } from '../config/app-constants';
 
 @Directive({
   selector: '[appBorder]',

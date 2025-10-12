@@ -1,10 +1,10 @@
 import { Component, input, output } from '@angular/core';
 import { Cv } from '../../../models/cv.model';
-import { IMAGE_PATH } from '../cvs.config';
+import { DefaultImagePipe } from '../pipes/default-image-pipe';
 
 @Component({
   selector: 'app-item-cv',
-  imports: [],
+  imports: [DefaultImagePipe],
   templateUrl: './item-cv.html',
   styleUrl: './item-cv.css',
 })
@@ -14,5 +14,4 @@ export class ItemCv {
   selectCv() {
     this.selectedCv.emit(this.cv());
   }
-  imagePath = IMAGE_PATH;
 }
