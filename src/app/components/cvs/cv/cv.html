@@ -1,0 +1,10 @@
+<div class="row gap-4">
+  <div class="col">
+    <app-liste-cvs (selectedOne)="selectedCv = $event" [cvs]="cvs"></app-liste-cvs>
+  </div>
+  @if(selectedCv) {
+  <div class="col">
+    <app-details-cv [cv]="selectedCv"></app-details-cv>
+  </div>
+  }
+</div>

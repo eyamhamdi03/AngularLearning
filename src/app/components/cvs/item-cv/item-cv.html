@@ -1,0 +1,10 @@
+<div (click)="selectCv()">
+  <img
+    class="rounded-circle"
+    [src]="imagePath + cv().path"
+    [style.width]="'50px'"
+    [style.height]="'50px'"
+    alt="{{ cv().name }}"
+  />
+  {{ cv().firstname }} {{ cv().name }}
+</div>

@@ -1,0 +1,35 @@
+<div class="card-container small-card m-4">
+  <div class="card">
+    <div class="front">
+      <div class="cover">
+        <img [src]="imagePath + cv().path" alt="image" />
+      </div>
+      <div class="user">
+        <img class="img-circle profile-pic" [src]="imagePath + cv().path" alt="image" />
+      </div>
+      <div class="content">
+        <div class="main">
+          <h3 class="name">{{ cv().firstname }} {{ cv().name }}</h3>
+          <p class="profession">{{ cv().job }}</p>
+          <p class="text-center">{{ cv().age }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="back">
+      <div class="header">
+        <h5 class="profession">
+          {{ cv().job }}
+        </h5>
+      </div>
+      <div class="content">
+        <div class="main">
+          <h4 class="text-center">Age</h4>
+          <p class="text-center">{{ cv().age }}</p>
+          <h4 class="text-center">Cin</h4>
+          <p class="text-center">{{ cv().cin }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
