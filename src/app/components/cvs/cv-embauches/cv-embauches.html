@@ -1,0 +1,21 @@
+@if (embauchees.length) {
+<div class="alert alert-secondary mt-2">
+  <h5>Liste des CV pré-embauchés :</h5>
+  <div class="row g-3">
+    @for (embauche of embauchees; track $index) {
+    <div class="col-md-4">
+      <div class="card d-flex flex-row align-items-center alert alert-secondary p-2">
+        <app-item-cv [cv]="embauche" class="flex-grow-1" />
+        <button
+          (click)="undoEmbauche(embauche)"
+          class="btn btn-outline-danger btn-sm ms-2"
+          title="Annuler embauche"
+        >
+          <i class="fa fa-undo"></i>
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+}

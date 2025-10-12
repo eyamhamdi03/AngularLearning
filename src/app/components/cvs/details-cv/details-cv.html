@@ -1,4 +1,4 @@
-<div class="card-container small-card m-4">
+<div class="card-container m-4">
   <div class="card">
     <div class="front">
       <div class="cover">
@@ -28,6 +28,11 @@
           <p class="text-center">{{ cv().age }}</p>
           <h4 class="text-center">Cin</h4>
           <p class="text-center">{{ cv().cin }}</p>
+        </div>
+        <div class="footer">
+          <div class="social-links text-center">
+            <button (click)="embaucher()" class="btn btn-primary">embaucher</button>
+          </div>
         </div>
       </div>
     </div>

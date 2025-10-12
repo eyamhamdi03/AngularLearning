@@ -5,7 +5,7 @@ import { JsonPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-todo',
-  imports: [JsonPipe, FormsModule],
+  imports: [FormsModule],
   templateUrl: './todo.html',
   styleUrl: './todo.css',
   providers: [TodoService],

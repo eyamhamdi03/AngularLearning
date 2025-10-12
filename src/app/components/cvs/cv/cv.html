@@ -1,4 +1,4 @@
-<div class="row gap-4">
+<div class="row gap-2 m-4">
   <div class="col">
     <app-liste-cvs (selectedOne)="selectedCv = $event" [cvs]="cvs"></app-liste-cvs>
   </div>
@@ -7,4 +7,5 @@
     <app-details-cv [cv]="selectedCv"></app-details-cv>
   </div>
   }
+  <app-cv-embauches></app-cv-embauches>
 </div>
