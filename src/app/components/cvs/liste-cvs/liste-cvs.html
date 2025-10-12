@@ -1,6 +1,13 @@
 <div class="list-group m-4">
   @for (cv of cvs() ; track cv.id ) {
-  <button class="list-group-item list-group-item-action" [class.active]="cv == selectedCv">
+  <button
+    class="list-group-item list-group-item-action"
+    [class.active]="cv == selectedCv"
+    [class]="{
+      'list-group-item-primary': $even,
+      'list-group-item-secondary': $odd
+    }"
+  >
     <app-item-cv [cv]="cv" (selectedCv)="onSelect($event)" />
   </button>
   }
