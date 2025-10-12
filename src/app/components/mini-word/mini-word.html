@@ -1,0 +1,43 @@
+<div class="container mt-4 mb-3">
+  <h1>Mini Word</h1>
+  <div class="row alert alert-secondary">
+    <div class="col-sm">
+      <label>Couleur :</label>
+      <br />
+      <input type="color" [(ngModel)]="color" />
+    </div>
+
+    <div class="col-sm">
+      <label>Taille de police :</label>
+      <input type="number" [(ngModel)]="fontSize" min="8" max="72" />
+    </div>
+
+    <div class="col-sm">
+      <label>Police :</label>
+      <select [(ngModel)]="fontFamily">
+        @for(font of fonts ; track $index){
+        <option [value]="font">{{ font }}</option>
+        }
+      </select>
+    </div>
+  </div>
+  <div class="row alert alert-info">
+    <textarea
+      class="form-control"
+      [(ngModel)]="text"
+      rows="4"
+      placeholder="Tapez votre texte ici..."
+    ></textarea>
+    <div class="mt-4">
+      <p
+        [style]="{
+          color: color(),
+          'font-size': fontSize() + 'px',
+          'font-family': fontFamily()
+        }"
+      >
+        {{ text() }}
+      </p>
+    </div>
+  </div>
+</div>
