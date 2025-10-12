@@ -1,0 +1,40 @@
+<div class="row">
+  <div class="col">
+    <div class="list-group">
+      @for (todo of todos; track todo) {
+      <div class="list-group-item d-flex justify-content-between">
+        {{ todo.name }} : {{ todo.content }}
+        <i (click)="deleteTodo(todo)" class="fa fa-trash text-danger p-1" aria-hidden="true"></i>
+      </div>
+      }
+    </div>
+  </div>
+  <div class="col">
+    name: <input [(ngModel)]="todo.name" type="text" class="form-control" /> content:
+    <input [(ngModel)]="todo.content" type="text" class="form-control" />
+    <button
+      (click)="addTodo()"
+      [disabled]="!todo.name.trim() || !todo.content.trim()"
+      class="btn btn-primary m-2"
+    >
+      add
+    </button>
+  </div>
+</div>
+
+<div class="alert alert-danger">
+  <!-- <ol class="list-group">
+    @for (todoApi of todos$ | async ; track todoApi.id ) {
+      <li class="list-group list-group-item">
+        {{todoApi | json}}
+      </li>
+    }
+  </ol> -->
+  <!--<div class="list-group">
+    @for (todoApi of todosSignal() ; track todoApi.id ) {
+    <li class="list-group list-group-item">
+      {{ todoApi | json }}
+    </li>
+    }
+  </div>-->
+</div>

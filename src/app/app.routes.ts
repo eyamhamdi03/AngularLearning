@@ -7,6 +7,7 @@ import { Cv } from './components/cvs/cv/cv';
 import { MiniWord } from './components/mini-word/mini-word';
 import { ColoredDiv } from './components/colored-div/colored-div';
 import { ArcEnCiel } from './components/arc-en-ciel/arc-en-ciel';
+import { Todo } from './components/todo/todo';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -17,4 +18,5 @@ export const routes: Routes = [
   { path: 'pere', component: Pere },
   { path: 'color', component: ColoredDiv },
   { path: 'arc', component: ArcEnCiel },
+  { path: 'todo', component: Todo },
 ];
