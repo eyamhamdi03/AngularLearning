@@ -1,11 +1,12 @@
 import { Routes } from '@angular/router';
-import path from 'node:path';
 import { Card } from './components/card/card';
-import { ColoredDiv } from './components/colored-div/colored-div';
 import { TTC } from './components/ttc/ttc';
+import { Pere } from './communication/pere/pere';
+import { Home } from './components/home/home';
 
 export const routes: Routes = [
+  { path: '', component: Home },
   { path: 'card', component: Card },
-  { path: '', component: ColoredDiv },
   { path: 'ttc', component: TTC },
+  { path: 'pere', component: Pere },
 ];

@@ -1,14 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ColoredDiv } from './components/colored-div/colored-div';
 import { Pere } from './communication/pere/pere';
-import { Fils } from './communication/fils/fils';
-import { IsEven } from './components/fils-parent/is-even/is-even';
-import { NumberInput } from './components/fils-parent/number-input/number-input';
+import { NavbarComponent } from './components/navbar/navbar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Pere],
+  imports: [RouterOutlet, NavbarComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
