@@ -1,6 +1,5 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Pere } from './communication/pere/pere';
 import { NavbarComponent } from './components/navbar/navbar';
 
 @Component({
