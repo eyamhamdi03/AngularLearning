@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Todo } from '../models/todo.model';
 import { LoggerService } from './logger.service';
+import { UUID_TOKEN } from '../injection tokens/uuid.injection-token';
 @Injectable({
   providedIn: 'root',
 })
@@ -8,8 +9,9 @@ export class TodoService {
   private loggerService = inject(LoggerService);
   private todos: Todo[] = [];
   constructor() {}
-
+  uuid = inject(UUID_TOKEN);
   addTodo(todo: Todo): void {
+    todo.id = this.uuid();
     this.todos.push(todo);
     this.loggerService.logger(`todo : ${todo.name} added`);
   }

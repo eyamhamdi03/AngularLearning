@@ -4,7 +4,8 @@ import {
   provideZonelessChangeDetection,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
-
+import { UUID_TOKEN } from './injection tokens/uuid.injection-token';
+import { v4 as uuidV4 } from 'uuid';
 import { routes } from './app.routes';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { provideToastr } from 'ngx-toastr';
@@ -28,6 +29,10 @@ export const appConfig: ApplicationConfig = {
     {
       provide: CvService,
       useClass: USE_FAKE_API ? CvFakeService : CvService,
+    },
+    {
+      provide: UUID_TOKEN,
+      useValue: uuidV4,
     },
     provideClientHydration(withEventReplay()),
   ],
