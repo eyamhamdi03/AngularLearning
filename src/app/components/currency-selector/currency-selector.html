@@ -1,0 +1,11 @@
+<select [(ngModel)]="selectedCountry">
+  @for (country of countries; track $index) {
+  <option [value]="country.name">{{ country.name }}</option>
+  }
+</select>
+
+<select [(ngModel)]="selectedCurrency">
+  @for (currency of getCountryCurrencies(); track $index) {
+  <option [value]="currency">{{ currency }}</option>
+  }
+</select>

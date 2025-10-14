@@ -8,6 +8,7 @@ import { MiniWord } from './components/mini-word/mini-word';
 import { ColoredDiv } from './components/colored-div/colored-div';
 import { ArcEnCiel } from './components/arc-en-ciel/arc-en-ciel';
 import { Todo } from './components/todo/todo';
+import { CurrencySelector } from './components/currency-selector/currency-selector';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -19,4 +20,5 @@ export const routes: Routes = [
   { path: 'color', component: ColoredDiv },
   { path: 'arc', component: ArcEnCiel },
   { path: 'todo', component: Todo },
+  { path: 'currency', component: CurrencySelector },
 ];
