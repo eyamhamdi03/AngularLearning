@@ -37,4 +37,7 @@ export class CvService {
   getCvs(): Cv[] {
     return this.cvs;
   }
+  addCv(cv: Cv) {
+    this.cvs.push(cv);
+  }
 }

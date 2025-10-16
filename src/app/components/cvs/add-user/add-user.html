@@ -1,0 +1,93 @@
+<form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)">
+  <div class="mb-3">
+    <label for="firstname" class="form-label">First Name</label>
+    <input
+      id="firstname"
+      name="firstname"
+      [(ngModel)]="user.firstname"
+      class="form-control"
+      #firstnameField="ngModel"
+      required
+      [class.is-invalid]="firstnameField.invalid && firstnameField.touched"
+    />
+    <div class="invalid-feedback">First name is required.</div>
+  </div>
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input
+      id="name"
+      name="name"
+      [(ngModel)]="user.name"
+      class="form-control"
+      #nameField="ngModel"
+      required
+      [class.is-invalid]="nameField.invalid && nameField.touched"
+    />
+    <div class="invalid-feedback">Name is required.</div>
+  </div>
+  <div class="mb-3">
+    <label for="age" class="form-label">Age</label>
+    <input
+      id="age"
+      name="age"
+      type="number"
+      [(ngModel)]="user.age"
+      class="form-control"
+      #ageField="ngModel"
+      required
+      min="1"
+      [class.is-invalid]="ageField.invalid && ageField.touched"
+    />
+    <div class="invalid-feedback">
+      @if (ageField.errors?.['required']){<span>Age is required.</span>} @if
+      (ageField.errors?.['min']){<span>must be at least 1.</span>}
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="cin" class="form-label">CIN</label>
+    <input
+      id="cin"
+      name="cin"
+      [(ngModel)]="user.cin"
+      class="form-control"
+      #cinField="ngModel"
+      required
+      [class.is-invalid]="cinField.invalid && cinField.touched"
+    />
+    <div class="invalid-feedback">CIN is required.</div>
+  </div>
+  <div class="mb-3">
+    <label for="job" class="form-label">Job</label>
+    <input
+      id="job"
+      name="job"
+      [(ngModel)]="user.job"
+      class="form-control"
+      #jobField="ngModel"
+      required
+      [class.is-invalid]="jobField.invalid && jobField.touched"
+    />
+    <div class="invalid-feedback">Job is required.</div>
+  </div>
+  <button
+    type="submit"
+    class="btn btn-success"
+    [disabled]="userForm.invalid"
+    [class.disabled]="userForm.invalid"
+  >
+    Add User
+  </button>
+</form>
+
+<hr />
+<div class="mt-4">
+  <h4>Users</h4>
+  <div class="list-group">
+    @for (user of users ; track $index){
+    <div class="list-group-item">
+      <strong>{{ user.firstname }} {{ user.name }}</strong
+      >, Age: {{ user.age }}, CIN: {{ user.cin }}, Job: {{ user.job }}
+    </div>
+    }
+  </div>
+</div>

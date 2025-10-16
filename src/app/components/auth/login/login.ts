@@ -9,6 +9,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 })
 export class Login {
   email: WritableSignal<string> = signal('');
+  username: WritableSignal<string> = signal('myUserName');
   password: WritableSignal<string> = signal('');
   onSubmit(form: NgForm) {
     if (form.valid) {
