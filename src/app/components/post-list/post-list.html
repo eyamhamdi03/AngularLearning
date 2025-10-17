@@ -1,0 +1,23 @@
+<div class="container mt-4">
+  <h3 class="mb-4">Posts</h3>
+  @if (loading) {
+  <div class="d-flex justify-content-center my-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <span class="ms-2 align-self-center">Loading…</span>
+  </div>
+  } @else {
+  <div class="list-group">
+    @for(post of posts; track post.id) {
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      <span class="badge bg-secondary rounded-pill">
+        <strong>{{ post.id ? post.id + '.' : '' }}</strong>
+        {{ post.title }}
+      </span>
+      <span class="text text-end">{{ post.body || '' }}</span>
+    </div>
+    }
+  </div>
+  }
+</div>

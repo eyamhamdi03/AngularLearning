@@ -11,6 +11,7 @@ import { Todo } from './components/todo/todo';
 import { CurrencySelector } from './components/currency-selector/currency-selector';
 import { Login } from './components/auth/login/login';
 import { AddUser } from './components/cvs/add-user/add-user';
+import { PostList } from './components/post-list/post-list';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -25,4 +26,5 @@ export const routes: Routes = [
   { path: 'todo', component: Todo },
   { path: 'currency', component: CurrencySelector },
   { path: 'auth', component: Login },
+  { path: 'post', component: PostList },
 ];

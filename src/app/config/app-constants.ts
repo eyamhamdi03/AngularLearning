@@ -12,3 +12,5 @@ export const COLORS = [
   'white',
 ];
 export const DEFAULT_IMAGE = 'profile.png';
+
+export const APP_API = 'https://jsonplaceholder.typicode.com/posts';

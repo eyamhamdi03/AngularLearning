@@ -13,12 +13,14 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 import { CvService } from './components/cvs/services/cv.service';
 import { USE_FAKE_API } from './config/config';
 import { CvFakeService } from './components/cvs/services/cv-fake.service';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideAnimations(),
+    provideHttpClient(withFetch()),
     provideToastr({
       timeOut: 3000,
       positionClass: 'toast-top-right',
