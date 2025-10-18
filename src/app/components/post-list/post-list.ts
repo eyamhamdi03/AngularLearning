@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { TodoService } from '../../services/todo.service';
 import { Post, PostService } from '../../services/post.service';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -32,6 +32,28 @@ export class PostList {
       complete: () => {
         this.loading = false;
       },
+    });
+  }
+  postTitle: WritableSignal<string> = signal('');
+  postBody: WritableSignal<string> = signal('');
+
+  addPost() {
+    if (!this.postTitle().trim()) return; // Ignore empty title
+
+    this.loading = true;
+    const newPost: Post = {
+      title: this.postTitle(),
+      body: this.postBody(),
+    };
+
+    this.postService.addPostToApi(newPost).subscribe({
+      next: (createdPost) => {
+        this.posts = [...this.posts, { ...createdPost, id: this.posts.length + 1 }];
+        this.postTitle.set('');
+        this.postBody.set('');
+      },
+      error: (err) => console.error('Erreur lors de l’ajout du post', err),
+      complete: () => (this.loading = false),
     });
   }
 }
