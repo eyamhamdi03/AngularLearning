@@ -57,3 +57,11 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## TP DevSecOps Supply Chain
+
+Le laboratoire est initialise, sans pipeline CI/CD. Le point de depart contient
+une fausse cle publique de demonstration et des configurations volontairement
+imparfaites a auditer et corriger. Voir [le guide du TP](tp/README.md) pour les
+commandes et les captures attendues. Ne pas deployer le manifeste initial
+privilegie avant son durcissement.

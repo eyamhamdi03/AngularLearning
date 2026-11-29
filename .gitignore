@@ -41,3 +41,16 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# TP DevSecOps : secrets locaux et artefacts generes
+.env
+.env.*
+!.env.example
+.secrets/
+*.key
+age-key.txt
+secrets.yaml
+secrets.clear.yaml
+reports/
+artifacts/
+# Le fichier secrets.enc.yaml chiffre avec SOPS pourra etre versionne.

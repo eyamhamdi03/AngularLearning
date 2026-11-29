@@ -12,6 +12,15 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
+// Endpoints serveur du laboratoire : aucune valeur secrete n'est exposee.
+app.get('/health', (_req, res) => {
+  res.json({ status: 'ok' });
+});
+
+app.get('/api/tp/status', (_req, res) => {
+  res.json({ apiKeyConfigured: Boolean(process.env['API_KEY']) });
+});
+
 /**
  * Example Express Rest API endpoints can be defined here.
  * Uncomment and define endpoints as necessary.

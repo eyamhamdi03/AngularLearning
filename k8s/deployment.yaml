@@ -1,0 +1,38 @@
+# BASE INITIALE VOLONTAIREMENT NON SECURISEE : a auditer puis corriger dans le TP.
+# Ne pas deployer ce manifeste privilegie avant son durcissement.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: monapp
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: monapp
+  template:
+    metadata:
+      labels:
+        app: monapp
+    spec:
+      containers:
+        - name: monapp
+          image: monapp:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 4000
+          env:
+            - name: PORT
+              value: "4000"
+            # Fausse valeur publique de TP, ne donne acces a aucun service.
+            # La lecture serveur sera remplacee par un secretKeyRef plus tard.
+            - name: API_KEY
+              value: "tp-demo-public-not-a-real-secret"
+          securityContext:
+            runAsUser: 0
+            runAsNonRoot: false
+            privileged: true
+            allowPrivilegeEscalation: true
+            readOnlyRootFilesystem: false
+          # Ressources, probes et NetworkPolicy a ajouter pendant le TP.
