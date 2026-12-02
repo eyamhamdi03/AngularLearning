@@ -46,5 +46,5 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Construire l image
-        run: docker build -t monapp:ci .
+      - name: Construire l image securisee
+        run: docker build -t monapp:ci -f Dockerfile.secure .

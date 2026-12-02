@@ -3,22 +3,17 @@ kind: Deployment
 metadata:
   name: monapp
   namespace: app
-
 spec:
   replicas: 1
-
   selector:
     matchLabels:
       app: monapp
-
   template:
     metadata:
       labels:
         app: monapp
-
     spec:
       automountServiceAccountToken: false
-
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
@@ -26,22 +21,18 @@ spec:
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
-
       containers:
         - name: monapp
           # Reference provisoire : le digest reel sera ajoute
           # apres publication de l'image dans le registre.
           image: monapp:initial
           imagePullPolicy: IfNotPresent
-
           ports:
             - name: http
               containerPort: 4000
-
           env:
             - name: PORT
               value: "4000"
-
             - name: API_KEY
               valueFrom:
                 secretKeyRef:
