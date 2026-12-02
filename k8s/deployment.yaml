@@ -23,9 +23,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: monapp
-          # Reference provisoire : le digest reel sera ajoute
-          # apres publication de l'image dans le registre.
-          image: monapp:initial
+          image: monapp:supplychain          
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -55,24 +53,35 @@ spec:
               memory: 512Mi
 
           startupProbe:
-            httpGet:
-              path: /health
-              port: http
+            exec:
+              command:
+                - node
+                - -e
+                - "fetch('http://127.0.0.1:4000/health',{signal:AbortSignal.timeout(3000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+            timeoutSeconds: 5
             periodSeconds: 5
             failureThreshold: 30
 
           readinessProbe:
-            httpGet:
-              path: /health
-              port: http
+            exec:
+              command:
+                - node
+                - -e
+                - "fetch('http://127.0.0.1:4000/health',{signal:AbortSignal.timeout(3000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+            timeoutSeconds: 5
             periodSeconds: 10
+            failureThreshold: 3
 
           livenessProbe:
-            httpGet:
-              path: /health
-              port: http
+            exec:
+              command:
+                - node
+                - -e
+                - "fetch('http://127.0.0.1:4000/health',{signal:AbortSignal.timeout(3000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+            timeoutSeconds: 5
             periodSeconds: 20
-
+            failureThreshold: 3
+            
           volumeMounts:
             - name: tmp
               mountPath: /tmp

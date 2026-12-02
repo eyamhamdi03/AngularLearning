@@ -1,0 +1,61 @@
+# Refuser par défaut les entrées et sorties du namespace app
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: app
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+
+---
+# Autoriser les clients explicitement étiquetés dans le même namespace
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-monapp-ingress
+  namespace: app
+spec:
+  podSelector:
+    matchLabels:
+      app: monapp
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              access: monapp
+      ports:
+        - protocol: TCP
+          port: 4000
+
+---
+# Autoriser la résolution DNS vers CoreDNS
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-monapp-dns
+  namespace: app
+spec:
+  podSelector:
+    matchLabels:
+      app: monapp
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+          
