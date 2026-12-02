@@ -81,7 +81,7 @@ jobs:
           path: artifacts/sbom.cdx.json
           if-no-files-found: error
           retention-days: 30
-            - name: Exporter l image validee
+      - name: Exporter l image validee
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: docker save --output /tmp/monapp-image.tar monapp:ci
 
@@ -94,7 +94,7 @@ jobs:
           compression-level: 0
           retention-days: 1
           if-no-files-found: error
-    publish-sign:
+  publish-sign:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
