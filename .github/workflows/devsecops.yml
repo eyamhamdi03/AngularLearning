@@ -81,3 +81,103 @@ jobs:
           path: artifacts/sbom.cdx.json
           if-no-files-found: error
           retention-days: 30
+            - name: Exporter l image validee
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker save --output /tmp/monapp-image.tar monapp:ci
+
+      - name: Transmettre l image au job de publication
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: image-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/monapp-image.tar
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+    publish-sign:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: supplychain-signing
+
+    permissions:
+      contents: read
+      packages: write
+
+    outputs:
+      image_ref: ${{ steps.publish.outputs.ref }}
+
+    env:
+      IMAGE: ghcr.io/eyamhamdi03/monapp
+
+    steps:
+      - name: Recuperer la cle publique
+        uses: actions/checkout@v6
+
+      - name: Recuperer l image validee
+        uses: actions/download-artifact@v8
+        with:
+          name: image-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/image
+
+      - name: Charger l image
+        run: docker load --input /tmp/image/monapp-image.tar
+
+      - name: Installer Cosign
+        uses: sigstore/cosign-installer@v4.1.4
+        with:
+          cosign-release: v2.6.2
+
+      - name: Se connecter au registre GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" |
+            docker login ghcr.io \
+              --username "$GITHUB_ACTOR" \
+              --password-stdin
+
+      - name: Publier l image et recuperer son digest
+        id: publish
+        shell: bash
+        run: |
+          tag="${IMAGE}:${GITHUB_SHA}"
+          docker tag monapp:ci "$tag"
+          docker push "$tag"
+
+          ref=$(docker image inspect "$tag" \
+            --format '{{index .RepoDigests 0}}')
+
+          case "$ref" in
+            "${IMAGE}@sha256:"*) ;;
+            *) echo "Reference de digest inattendue"; exit 1 ;;
+          esac
+
+          printf 'ref=%s\n' "$ref" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$ref" > image-ref.txt
+
+      - name: Signer l image par digest
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+          IMAGE_REF: ${{ steps.publish.outputs.ref }}
+        run: |
+          cosign sign --yes \
+            --key env://COSIGN_PRIVATE_KEY \
+            "$IMAGE_REF"
+
+      - name: Verifier la signature
+        env:
+          IMAGE_REF: ${{ steps.publish.outputs.ref }}
+        run: |
+          cosign verify \
+            --key cosign.pub \
+            "$IMAGE_REF"
+
+      - name: Conserver la reference signee
+        uses: actions/upload-artifact@v7
+        with:
+          name: image-reference-${{ github.sha }}
+          path: image-ref.txt
+          if-no-files-found: error
+          retention-days: 30   
