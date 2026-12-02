@@ -43,8 +43,41 @@ jobs:
   build:
     needs: iac
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v6
+      - name: Recuperer le depot
+        uses: actions/checkout@v6
 
       - name: Construire l image securisee
         run: docker build -t monapp:ci -f Dockerfile.secure .
+
+      - name: Scanner les vulnerabilites de l image
+        shell: bash
+        run: |
+          docker run --rm \
+             --volume /var/run/docker.sock:/var/run/docker.sock \
+             aquasec/trivy:0.76.0 \
+             image --scanners vuln \
+             --severity HIGH,CRITICAL \
+             --exit-code 1 monapp:ci
+
+      - name: Preparer le dossier des artefacts
+        run: mkdir -p artifacts
+
+      - name: Generer le SBOM avec Syft
+        uses: anchore/sbom-action@v0
+        with:
+          image: monapp:ci
+          format: cyclonedx-json
+          output-file: artifacts/sbom.cdx.json
+          upload-artifact: false
+          upload-release-assets: false
+          dependency-snapshot: false
+
+      - name: Conserver le SBOM
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbom-${{ github.sha }}
+          path: artifacts/sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 30
