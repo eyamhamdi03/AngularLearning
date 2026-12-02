@@ -1,38 +1,92 @@
-# BASE INITIALE VOLONTAIREMENT NON SECURISEE : a auditer puis corriger dans le TP.
-# Ne pas deployer ce manifeste privilegie avant son durcissement.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: monapp
   namespace: app
+
 spec:
   replicas: 1
+
   selector:
     matchLabels:
       app: monapp
+
   template:
     metadata:
       labels:
         app: monapp
+
     spec:
+      automountServiceAccountToken: false
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+
       containers:
         - name: monapp
-          image: monapp:latest
+          # Reference provisoire : le digest reel sera ajoute
+          # apres publication de l'image dans le registre.
+          image: monapp:initial
           imagePullPolicy: IfNotPresent
+
           ports:
             - name: http
               containerPort: 4000
+
           env:
             - name: PORT
               value: "4000"
-            # Fausse valeur publique de TP, ne donne acces a aucun service.
-            # La lecture serveur sera remplacee par un secretKeyRef plus tard.
+
             - name: API_KEY
-              value: "tp-demo-public-not-a-real-secret"
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: API_KEY
+
           securityContext:
-            runAsUser: 0
-            runAsNonRoot: false
-            privileged: true
-            allowPrivilegeEscalation: true
-            readOnlyRootFilesystem: false
-          # Ressources, probes et NetworkPolicy a ajouter pendant le TP.
+            privileged: false
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 30
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 20
+
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
