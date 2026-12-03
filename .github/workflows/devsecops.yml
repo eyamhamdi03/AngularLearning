@@ -49,7 +49,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Construire l image securisee
-        run: docker build -t monapp:ci -f Dockerfile.secure .
+        run: docker build --pull -t monapp:ci -f Dockerfile.secure .
 
       - name: Scanner les vulnerabilites de l image
         shell: bash
@@ -105,7 +105,7 @@ jobs:
       packages: write
 
     outputs:
-      image_ref: ${{ steps.publish.outputs.ref }}
+      image_ref: ${{ steps.publish.outputs.image_ref }}
 
     env:
       IMAGE: ghcr.io/eyamhamdi03/monapp
@@ -143,24 +143,24 @@ jobs:
         run: |
           tag="${IMAGE}:${GITHUB_SHA}"
           docker tag monapp:ci "$tag"
-          docker push "$tag"
+          if out=$(docker push "$tag" 2>&1); then
+            echo "$out"
+          else
+            echo "$out"
+            echo "::error::Publication GHCR refusee. Verifier le package monapp > Package settings > Manage Actions access > AngularLearning avec le role Write."
+            exit 1
+          fi
 
-          ref=$(docker image inspect "$tag" \
-            --format '{{index .RepoDigests 0}}')
-
-          case "$ref" in
-            "${IMAGE}@sha256:"*) ;;
-            *) echo "Reference de digest inattendue"; exit 1 ;;
-          esac
-
-          printf 'ref=%s\n' "$ref" >> "$GITHUB_OUTPUT"
-          printf '%s\n' "$ref" > image-ref.txt
+          digest=$(echo "$out" | grep -oE 'digest: sha256:[a-f0-9]{64}' | tail -1 | cut -d' ' -f2 || true)
+          if ! [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]; then echo "Reference de digest inattendue: $digest"; exit 1; fi
+          echo "image_ref=${IMAGE}@${digest}" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "${IMAGE}@${digest}" > image-ref.txt
 
       - name: Signer l image par digest
         env:
           COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
           COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
-          IMAGE_REF: ${{ steps.publish.outputs.ref }}
+          IMAGE_REF: ${{ steps.publish.outputs.image_ref }}
         run: |
           cosign sign --yes \
             --key env://COSIGN_PRIVATE_KEY \
@@ -168,7 +168,7 @@ jobs:
 
       - name: Verifier la signature
         env:
-          IMAGE_REF: ${{ steps.publish.outputs.ref }}
+          IMAGE_REF: ${{ steps.publish.outputs.image_ref }}
         run: |
           cosign verify \
             --key cosign.pub \
