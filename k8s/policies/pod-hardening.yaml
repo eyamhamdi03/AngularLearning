@@ -1,0 +1,43 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: pod-hardening
+spec:
+  validationActions:
+    - Deny
+  failurePolicy: Fail
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: app
+    resourceRules:
+      - apiGroups:
+          - ""
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - pods
+  validations:
+    - message: Pod and container images must not use the :latest tag.
+      expression: >-
+        object.spec.containers.all(container, !container.image.endsWith(':latest')) &&
+        (!has(object.spec.initContainers) || object.spec.initContainers.all(container, !container.image.endsWith(':latest'))) &&
+        (!has(object.spec.ephemeralContainers) || object.spec.ephemeralContainers.all(container, !container.image.endsWith(':latest')))
+    - message: Pods must set spec.securityContext.runAsNonRoot to true.
+      expression: >-
+        has(object.spec.securityContext) &&
+        has(object.spec.securityContext.runAsNonRoot) &&
+        object.spec.securityContext.runAsNonRoot == true
+    - message: Containers must not set privileged to true.
+      expression: >-
+        object.spec.containers.all(container, !has(container.securityContext) || !has(container.securityContext.privileged) || container.securityContext.privileged != true) &&
+        (!has(object.spec.initContainers) || object.spec.initContainers.all(container, !has(container.securityContext) || !has(container.securityContext.privileged) || container.securityContext.privileged != true)) &&
+        (!has(object.spec.ephemeralContainers) || object.spec.ephemeralContainers.all(container, !has(container.securityContext) || !has(container.securityContext.privileged) || container.securityContext.privileged != true))
+    - message: Containers must not allow privilege escalation.
+      expression: >-
+        object.spec.containers.all(container, !has(container.securityContext) || !has(container.securityContext.allowPrivilegeEscalation) || container.securityContext.allowPrivilegeEscalation != true) &&
+        (!has(object.spec.initContainers) || object.spec.initContainers.all(container, !has(container.securityContext) || !has(container.securityContext.allowPrivilegeEscalation) || container.securityContext.allowPrivilegeEscalation != true)) &&
+        (!has(object.spec.ephemeralContainers) || object.spec.ephemeralContainers.all(container, !has(container.securityContext) || !has(container.securityContext.allowPrivilegeEscalation) || container.securityContext.allowPrivilegeEscalation != true))

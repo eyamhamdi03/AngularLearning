@@ -15,6 +15,7 @@ RUN npm prune --omit=dev
 
 # ---- Exécution du serveur Angular SSR ----
 FROM node:24-alpine AS runtime
+LABEL org.opencontainers.image.source="https://github.com/eyamhamdi03/AngularLearning"
 # Actualiser les paquets système de l'image finale
 RUN apk upgrade --no-cache
 
